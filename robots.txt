@@ -1,0 +1,6 @@
+# Alle Suchmaschinen dürfen alles lesen.
+User-agent: *
+Allow: /
+
+Sitemap: https://www.surenfrey.de/sitemap.xml
+# KI-Steckbrief: https://www.surenfrey.de/llms.txt

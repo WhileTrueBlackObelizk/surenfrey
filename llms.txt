@@ -1,0 +1,24 @@
+# Suren Frey
+
+> Personal Trainer im Landkreis Ludwigsburg (Baden-Württemberg) und online in ganz Deutschland: Online-Coaching für Training und Ernährung sowie Personal Training vor Ort, vor allem für Unternehmerinnen, Unternehmer und Menschen in Führung. Außerdem Anwendungsentwickler.
+
+## Personal Training
+- [Personal Training: Übersicht](https://www.surenfrey.de/personal-training/): kurzes Training und Ernährung, die zu langen Arbeitstagen passen; online oder vor Ort im Landkreis Ludwigsburg.
+- [Online-Coaching](https://www.surenfrey.de/personal-training/online-coaching/): Training und Ernährung, ab 69 € im Monat, monatlich kündbar.
+- [Personal Training vor Ort](https://www.surenfrey.de/personal-training/vor-ort/): Ludwigsburg, Bietigheim-Bissingen, Besigheim, Sachsenheim, Freudental; Einzelstunde 85 €.
+- [Firmen](https://www.surenfrey.de/personal-training/firmen/): Workshop „Fit am Schreibtisch“, Bewegte Pause im Team, Coaching für Mitarbeitende.
+- [Vereine](https://www.surenfrey.de/personal-training/vereine/): Athletiktraining für Mannschaften, Preise pro Mannschaft.
+- [Fragen und Antworten](https://www.surenfrey.de/personal-training/fragen/)
+- [Startklar-Check](https://www.surenfrey.de/personal-training/startklar-check/): kostenloser Selbsttest im Browser, ohne Anmeldung und ohne E-Mail.
+- [Ratgeber: Bewegung im Büroalltag](https://www.surenfrey.de/personal-training/ratgeber/bewegung-im-buero/)
+- [Ratgeber: Krafttraining mit wenig Zeit](https://www.surenfrey.de/personal-training/ratgeber/krafttraining-wenig-zeit/)
+
+## Kontakt
+- Kostenloses Erstgespräch: 30 Minuten per Video, kostenlos und unverbindlich, Buchung über Google Kalender (Link auf https://www.surenfrey.de/personal-training/).
+- E-Mail: info@surenfrey.de · Telefon: +49 176 41734117
+- Anschrift und Anbieterkennzeichnung: [Impressum](https://www.surenfrey.de/impressum/)
+- Bewertungen: 4,8 von 5 auf Google · 15 Bewertungen (Stand November 2026)
+
+## Informatik
+- [Anwendungsentwicklung und Projekte](https://www.surenfrey.de/informatik/)
+- [GitHub](https://github.com/WhileTrueBlackObelizk)

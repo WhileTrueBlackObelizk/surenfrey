@@ -1,0 +1,1383 @@
+/* Startklar-Check: wird nur auf /personal-training/startklar-check/ geladen, direkt nach styles.css.
+   Aus styles.css ausgelagert (AP12): Auswahlrad, Eckdaten, Tageszeit, Auswertung, Füllstände, Übungen, Druck. */
+
+
+/* ---------------------------------------------------------------------------
+   Schreibtisch-Check (Formular, Ergebnis, Druck) · Bewertungen
+   --------------------------------------------------------------------------- */
+/* Auswahlrad: Radial-Menü wie in Spielen. Ring aus Segmenten, Mittelkreis, Leuchtbogen am Rand.
+   Die Größe bleibt bei jeder Frage gleich, damit die Seite nicht springt. */
+.hint {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.hint.center {
+  text-align: center;
+}
+
+.wheel-app {
+  --ring: var(--glass-strong);
+  --ring-line: rgb(100 116 139 / 0.35);
+  --ring-hover: rgb(29 78 216 / 0.1);
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  margin-top: 24px;
+  padding: 24px 16px;
+  border: 1px solid var(--glass-border);
+  border-radius: 32px;
+  background: var(--glass);
+  -webkit-backdrop-filter: var(--blur);
+  backdrop-filter: var(--blur);
+  box-shadow: var(--glass-shadow);
+  scroll-margin-top: 88px;
+  overflow-anchor: none;
+}
+
+.wheel-head {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  width: 100%;
+}
+
+/* fester Platz für Frage und Hinweis: nichts verschiebt sich */
+.wheel-question {
+  display: grid;
+  place-items: center;
+  max-width: 22ch;
+  min-height: 2lh;
+  margin: 4px 0 0;
+  font-size: clamp(1.25rem, 4.5vw, 1.7rem);
+  line-height: 1.2;
+  text-align: center;
+}
+
+.wheel-question:focus {
+  outline: none;
+}
+
+.wheel-hint {
+  min-height: 2lh;
+  max-width: 36ch;
+}
+
+.wheel {
+  position: relative;
+  width: min(100%, 440px);
+  aspect-ratio: 1;
+  container-type: inline-size;
+}
+
+.wheel-ring {
+  position: absolute;
+  inset: 0;
+  transition: transform 0.45s cubic-bezier(0.2, 0.9, 0.25, 1.25), opacity 0.3s ease;
+}
+
+.wheel-deco {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.ring-bg {
+  fill: var(--ring);
+  filter: drop-shadow(0 10px 24px rgb(15 23 42 / 0.25));
+}
+
+.ring-edge {
+  fill: none;
+  stroke: var(--text);
+  stroke-opacity: 0.85;
+  stroke-width: 1.1;
+}
+
+.ring-inner {
+  fill: var(--card);
+  stroke: var(--text);
+  stroke-opacity: 0.6;
+  stroke-width: 0.8;
+}
+
+#wheel-lines line {
+  stroke: var(--ring-line);
+  stroke-width: 0.5;
+}
+
+.wheel-arc {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  opacity: 0;
+  transform-box: view-box;
+  transform-origin: 50px 50px;
+  transform: rotate(var(--arc-rot, 0deg));
+  transition: transform 0.28s cubic-bezier(0.3, 1.3, 0.5, 1), opacity 0.2s ease;
+}
+
+.wheel.has-active .wheel-arc {
+  opacity: 1;
+}
+
+.wheel-segments {
+  position: absolute;
+  inset: 0;
+}
+
+/* Ein Segment = ganzer Kreis, per clip-path auf sein Tortenstück und per Maske auf den Ring beschnitten */
+.seg {
+  --push: 0;
+  --ss: 1;
+  position: absolute;
+  inset: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+  -webkit-mask: radial-gradient(circle closest-side, transparent 48.5%, #000 49%, #000 97%, transparent 97.5%);
+  mask: radial-gradient(circle closest-side, transparent 48.5%, #000 49%, #000 97%, transparent 97.5%);
+  transform: translate(calc(var(--dx) * var(--push)), calc(var(--dy) * var(--push))) scale(var(--ss));
+  transition:
+    transform 0.32s cubic-bezier(0.2, 0.9, 0.25, 1.3) calc(var(--i) * 35ms),
+    opacity 0.25s ease calc(var(--i) * 35ms),
+    background 0.15s ease;
+}
+
+.seg:hover,
+.seg:focus-visible {
+  --push: 1;
+  background: var(--ring-hover);
+  outline: none;
+  transition-delay: 0s;
+}
+
+.seg[aria-pressed="true"] {
+  background: var(--accent-soft);
+}
+
+.seg-label {
+  position: absolute;
+  top: var(--ly);
+  left: var(--lx);
+  display: grid;
+  gap: 2px;
+  width: var(--lw);
+  transform: translate(-50%, -50%);
+  text-align: center;
+  hyphens: manual;
+  pointer-events: none;
+}
+
+.seg:hover .seg-title,
+.seg:focus-visible .seg-title,
+.seg[aria-pressed="true"] .seg-title {
+  color: var(--accent);
+}
+
+/* kurzes Aufleuchten nach der Auswahl */
+.seg.is-chosen {
+  animation: seg-flash 0.24s ease-out;
+}
+
+.wheel-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 2px;
+  width: 44%;
+  aspect-ratio: 1;
+  padding: 6%;
+  border-radius: 50%;
+  text-align: center;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.wheel-center-label {
+  font-size: clamp(0.85rem, 4.2cqi, 1.2rem);
+  font-weight: 800;
+  line-height: 1.15;
+  hyphens: manual;
+}
+
+.wheel-center-sub {
+  color: var(--muted);
+  font-size: clamp(0.65rem, 2.8cqi, 0.8rem);
+  line-height: 1.2;
+}
+
+.wheel-count {
+  margin-top: 4px;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: clamp(0.75rem, 3cqi, 0.9rem);
+  font-weight: 800;
+  color: var(--accent);
+}
+
+/* Öffnen / Schließen */
+.wheel.is-closed .wheel-ring {
+  opacity: 0;
+  transform: scale(0.7) rotate(-30deg);
+}
+
+.wheel.is-leaving .wheel-ring {
+  opacity: 0;
+  transform: scale(0.7) rotate(30deg);
+  transition-duration: 0.26s;
+  transition-timing-function: ease-in;
+}
+
+.wheel.is-closed .seg {
+  --ss: 0.85;
+  opacity: 0;
+}
+
+.wheel.no-anim .wheel-ring,
+.wheel.no-anim .seg,
+.wheel.no-anim .wheel-form {
+  transition: none !important;
+}
+
+/* Eckdaten-Schritt: Formular als runde Glasscheibe an derselben Stelle */
+.wheel.is-form .wheel-ring {
+  visibility: hidden;
+  opacity: 0;
+}
+
+.wheel-form {
+  position: absolute;
+  inset: 2%;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 14px;
+  padding: 0 11%;
+  border: 1.1px solid var(--text);
+  border-radius: 50%;
+  background: var(--ring);
+  box-shadow: 0 10px 24px rgb(15 23 42 / 0.25);
+  transition: transform 0.45s cubic-bezier(0.2, 0.9, 0.25, 1.25), opacity 0.3s ease;
+}
+
+.wheel-form[hidden] {
+  display: none;
+}
+
+.wheel.is-closed .wheel-form {
+  opacity: 0;
+  transform: scale(0.7) rotate(-30deg);
+}
+
+.wheel.is-leaving .wheel-form {
+  opacity: 0;
+  transform: scale(0.7) rotate(30deg);
+  transition-duration: 0.26s;
+}
+
+.wheel-form .field-row {
+  width: 100%;
+  margin-top: 0;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.wheel-nav {
+  min-height: 48px;
+}
+
+.wheel-nav .button.is-invisible {
+  visibility: hidden;
+}
+
+@media (prefers-color-scheme: dark) {
+  .wheel-app {
+    --ring-line: rgb(148 163 184 / 0.3);
+    --ring-hover: rgb(255 255 255 / 0.1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+.wheel-ring,
+  .seg,
+  .wheel-form,
+  .wheel-arc {
+    transition: none !important;
+  }
+  .seg.is-chosen {
+    animation: none;
+  }
+  .wheel.is-closed .wheel-ring,
+  .wheel.is-leaving .wheel-ring {
+    transform: none;
+  }
+}
+
+.field-row {
+  width: 100%;
+  margin-top: 0;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.wheel-nav {
+  min-height: 48px;
+}
+
+@media (max-width: 420px) {
+  .wheel {
+    --petal: 86px;
+    --center: 92px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wheel-center,
+  .wheel-form {
+    transition: none;
+  }
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+
+/* Geschlecht im Eckdaten-Schritt: drei Pillen als Radio-Gruppe */
+.sex-choice {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.sex-choice legend {
+  width: 100%;
+  margin-bottom: 8px;
+  padding: 0;
+  font-weight: 600;
+  text-align: center;
+}
+
+.pill {
+  position: relative;
+  display: inline-flex;
+}
+
+.pill input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.pill span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid var(--control-border);
+  border-radius: 999px;
+  background: var(--glass-button);
+  color: var(--text);
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-align: center;
+}
+
+.pill input:checked + span {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 22%, var(--glass-button));
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+/* Haken, damit die Auswahl nicht nur über Farbe erkennbar ist */
+.pill input:checked + span::before {
+  content: "✓";
+  font-weight: 700;
+}
+
+.pill input:focus-visible + span {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.pill input[aria-invalid="true"] + span {
+  border-color: #dc2626;
+}
+
+@media (hover: hover) {
+  .pill:hover span {
+    background: var(--glass-strong);
+  }
+}
+
+@media (max-width: 480px) {
+  .wheel-form {
+    gap: 10px;
+    padding: 0 7%;
+  }
+  .sex-choice {
+    flex-wrap: nowrap;
+    gap: 5px;
+  }
+  .sex-choice legend {
+    margin-bottom: 4px;
+    font-size: 0.9rem;
+  }
+  .pill span {
+    padding: 8px 10px;
+    font-size: 0.86rem;
+  }
+}
+
+/* Tageszeit in der Auswertung, direkt über dem Wochenplan */
+.slot-picker {
+  margin-top: 24px;
+}
+
+.slot-label {
+  margin: 0 0 10px;
+}
+
+.slot-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.slot-btn {
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+}
+
+.slot-btn small {
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+
+.slot-btn[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 22%, var(--glass-button));
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.slot-btn[aria-pressed="true"]::before {
+  content: "✓";
+  font-weight: 700;
+}
+
+.plan-empty {
+  padding: 12px 16px;
+  border-left: 4px solid var(--accent);
+  border-radius: 10px;
+  background: var(--card);
+  font-weight: 600;
+}
+
+.result {
+  margin-top: 40px;
+  padding: 28px 24px;
+  border: 1px solid var(--glass-border);
+  border-radius: 32px;
+  background: var(--glass);
+  -webkit-backdrop-filter: var(--blur);
+  backdrop-filter: var(--blur);
+  box-shadow: var(--glass-shadow);
+  scroll-margin-top: 88px;
+}
+
+.result h2 {
+  margin: 0 0 16px;
+  font-size: clamp(1.5rem, 4vw, 2rem);
+}
+
+.result h3 {
+  margin: 28px 0 10px;
+  font-size: 1.15rem;
+}
+
+.result ul,
+.result ol {
+  padding-left: 1.3em;
+}
+
+.stats {
+  margin: 0;
+  padding: 0 !important;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 130px), 1fr));
+  gap: 10px;
+}
+
+.stat {
+  display: grid;
+  gap: 4px;
+  padding: 16px;
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  background: var(--glass-inner);
+}
+
+.stat-label {
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.stat-value {
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.stat-note {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.week {
+  margin: 0;
+  padding: 0 !important;
+  list-style: none;
+  display: grid;
+  gap: 10px;
+}
+
+.session {
+  padding: 14px 16px;
+  border: 1px solid var(--glass-border);
+  border-radius: 18px;
+  background: var(--glass-inner);
+}
+
+.session p {
+  margin: 0 0 6px;
+}
+
+.session-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+}
+
+.session-head span {
+  color: var(--muted);
+}
+
+.session ul {
+  margin: 6px 0 0;
+}
+
+.meters {
+  display: grid;
+  gap: 12px;
+}
+
+.meter {
+  display: grid;
+  gap: 6px;
+  font-weight: 600;
+}
+
+.meter meter {
+  width: 100%;
+  height: 14px;
+}
+
+.result-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.result .cta {
+  margin-top: 28px;
+}
+
+/* Check-Ergebnis: Füllstände wie bei „Die Sims“ (need-) und Übungen als Wischreihe (uebung-).
+   Kontraste (WCAG 2.2 AA), nachgerechnet gegen die Glasfläche (hell #fbf8f3, mit Orange-Fleck #fce8d8;
+   dunkel #151211, mit Fleck #2d1b11):
+   - Röhrenrand gegen Fläche: hell #78716c 4,5:1 (4,0:1), dunkel #8a817a 4,9:1 (4,3:1)
+   - Füllung gegen leere Röhre (auch an der hellsten Stelle mit Glanz):
+     hell (Röhre #f3eee6): rot 3,5 bis 5,6:1, bernstein 3,2 bis 4,4:1, grün 3,3 bis 6,2:1
+     dunkel (Röhre #2b2623): rot 5,4:1 und mehr, bernstein 7,0:1 und mehr, grün 6,6:1 und mehr
+   - Stufen-Plaketten: hell 8,2 bis 8,3:1, dunkel 11,2 bis 12,3:1 */
+.private-note {
+  margin: 0 0 8px;
+  font-size: 0.9rem;
+}
+
+/* --- Fazit oben --------------------------------------------------------------- */
+.need-legende {
+  margin-bottom: 12px;
+}
+
+.need-fazit {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.need-fazit-box {
+  padding: 14px 16px;
+  border: 1px solid var(--glass-border);
+  border-left: 4px solid var(--need-high-2);
+  border-radius: 18px;
+  background: var(--glass-inner);
+}
+
+.need-fazit-start {
+  border-left-color: var(--accent);
+}
+
+.need-fazit-box h4 {
+  margin: 0 0 6px;
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.need-fazit-box p {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.result .need-fazit-box ul {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.need-fazit-name {
+  hyphens: manual;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+}
+
+.need-fazit-wert {
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+.need-fazit-tipp {
+  display: block;
+  padding-left: 26px;
+  font-size: 0.9rem;
+}
+
+/* --- Füllstände ---------------------------------------------------------------- */
+.result .need-liste {
+  container-type: inline-size;
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 10px 14px;
+  list-style: none;
+  border: 1px solid var(--glass-border);
+  border-radius: 22px;
+  background: var(--glass-inner);
+}
+
+/* Handy: Titel und Stufe oben, Röhre mit Zahl darunter, Details über die ganze Breite */
+.need {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "kopf kopf"
+    "roehre zahl"
+    "mehr mehr";
+  align-items: center;
+  gap: 4px 12px;
+  padding: 8px 0 4px;
+}
+
+.need + .need {
+  border-top: 1px solid var(--border);
+}
+
+/* Titel und Stufe teilen sich die Kopfzeile; so bestimmt nur die Zahl die rechte Spalte
+   und alle Röhren sind gleich lang */
+.need-titel {
+  grid-area: kopf;
+  justify-self: start;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  hyphens: manual;
+}
+
+.need-icon {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  color: var(--accent);
+}
+
+.need-icon-klein {
+  width: 18px;
+  height: 18px;
+}
+
+.need-zahl {
+  grid-area: zahl;
+  min-width: 5.4em;
+  text-align: right;
+  font-size: 0.85rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.need-stufe {
+  grid-area: kopf;
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 8px 1px 5px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.need-stufe-icon {
+  width: 13px;
+  height: 13px;
+}
+
+.need-low .need-stufe {
+  background: var(--need-low-bg);
+  color: var(--need-low-ink);
+}
+
+.need-mid .need-stufe {
+  background: var(--need-mid-bg);
+  color: var(--need-mid-ink);
+}
+
+.need-high .need-stufe {
+  background: var(--need-high-bg);
+  color: var(--need-high-ink);
+}
+
+/* Die Röhre: abgerundet, leicht eingelassen, 10 Segmentstriche */
+.need-roehre {
+  grid-area: roehre;
+  position: relative;
+  height: 18px;
+  overflow: hidden;
+  border: 1px solid var(--need-rand);
+  border-radius: 999px;
+  background:
+    linear-gradient(to left, var(--need-strich) 1px, transparent 1px) 0 0 / 10% 100%,
+    var(--need-track);
+  box-shadow: inset 0 2px 3px rgb(0 0 0 / 0.12);
+}
+
+/* Füllung liegt über der ganzen Röhre und wird per clip-path aufgedeckt.
+   So bleiben Verlauf, Muster und Striche beim Füllen an Ort und Stelle. */
+.need-fuellung {
+  --c1: var(--need-high-1);
+  --c2: var(--need-high-2);
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    linear-gradient(to left, var(--need-strich-voll) 2px, transparent 2px) 0 0 / 10% 100%,
+    linear-gradient(180deg, var(--need-glanz) 0 40%, transparent 40%),
+    var(--need-muster-bild, none),
+    linear-gradient(90deg, var(--c1), var(--c2));
+  clip-path: inset(0 100% 0 0 round 999px);
+  transition: clip-path 0.9s cubic-bezier(0.22, 0.9, 0.3, 1) calc(var(--i, 0) * 90ms + 100ms);
+}
+
+.need-voll .need-fuellung {
+  clip-path: inset(0 calc(100% - var(--wert) * 10%) 0 0 round 999px);
+}
+
+/* Muster je Stufe: zusätzlich zur Farbe (Schraffur, Punkte, glatt) */
+.need-low .need-fuellung {
+  --c1: var(--need-low-1);
+  --c2: var(--need-low-2);
+  --need-muster-bild: repeating-linear-gradient(135deg, var(--need-muster) 0 4px, transparent 4px 8px);
+}
+
+.need-mid .need-fuellung {
+  --c1: var(--need-mid-1);
+  --c2: var(--need-mid-2);
+  --need-muster-bild: radial-gradient(circle at 3px 50%, var(--need-muster) 1.5px, transparent 2px) 0 0 / 7px 100%;
+}
+
+/* Details je Bereich */
+.need-mehr {
+  grid-area: mehr;
+}
+
+.need-mehr summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  color: var(--accent);
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+}
+
+.need-mehr summary::-webkit-details-marker {
+  display: none;
+}
+
+.need-mehr summary::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  rotate: -45deg;
+  transition: rotate 0.2s ease;
+}
+
+.need-mehr[open] summary::before {
+  rotate: 45deg;
+}
+
+.need-fakten {
+  display: grid;
+  gap: 6px;
+  margin: 4px 0 6px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--glass-inner);
+  font-size: 0.9rem;
+}
+
+.need-fakten div {
+  display: grid;
+  gap: 2px;
+}
+
+.need-fakten dt {
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.need-fakten dd {
+  margin: 0;
+}
+
+.result .need-fakten ul {
+  margin: 0;
+  padding-left: 1.2em;
+}
+
+/* Sehr schmal (kleine Handys): Stufe unter den Titel, damit nichts überlappt */
+@container (max-width: 250px) {
+  .need {
+    grid-template-areas:
+      "kopf kopf"
+      "stufe stufe"
+      "roehre zahl"
+      "mehr mehr";
+  }
+
+  .need-stufe {
+    grid-area: stufe;
+    justify-self: start;
+  }
+}
+
+/* Breiter: Sims-Zeile mit Titel links, Röhre in der Mitte, Zahl und Stufe rechts */
+@media (min-width: 720px) {
+  .result .need-liste {
+    padding: 12px 20px;
+  }
+
+  .need {
+    grid-template-columns: 160px minmax(0, 1fr) auto 124px;
+    grid-template-areas:
+      "titel roehre zahl stufe"
+      ". mehr mehr mehr";
+    column-gap: 16px;
+  }
+
+  .need-titel {
+    grid-area: titel;
+  }
+
+  .need-stufe {
+    grid-area: stufe;
+    justify-self: start;
+  }
+}
+
+/* --- Übungen als Wischreihe ------------------------------------------------------- */
+.uebung-block {
+  min-width: 0;
+  margin: 8px 0 16px;
+}
+
+.uebung-steuerung {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.uebung-knopf {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--control-border);
+  border-radius: 999px;
+  background: var(--glass-button);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.uebung-knopf:hover:not(:disabled) {
+  background: var(--glass-strong);
+}
+
+.uebung-knopf:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.uebung-pause {
+  order: -1;
+  margin-right: auto;
+  white-space: nowrap;
+}
+
+.uebung-pfeil {
+  width: 20px;
+  height: 20px;
+}
+
+.uebung-pause svg {
+  flex: none;
+  width: 14px;
+  height: 14px;
+}
+
+.uebung-pause .play,
+.uebung-pause[aria-pressed="true"] .pause {
+  display: none;
+}
+
+.uebung-pause[aria-pressed="true"] .play {
+  display: block;
+}
+
+/* position: relative, damit auch absolut gesetzte Inhalte (sr-only) in der Reihe bleiben
+   und die Seite nicht seitlich verbreitern */
+.uebung-reihe {
+  position: relative;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 2px;
+  scrollbar-width: none;
+  border-radius: 22px;
+}
+
+.uebung-reihe::-webkit-scrollbar {
+  display: none;
+}
+
+.uebung-reihe:focus-visible {
+  outline-offset: 2px;
+}
+
+.result .uebung-liste {
+  display: flex;
+  gap: 12px;
+  margin: 0;
+  padding: 2px;
+  list-style: none;
+}
+
+.uebung {
+  flex: 0 0 82%;
+  display: flex;
+  flex-direction: column;
+  padding: 10px 10px 14px;
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  background: var(--glass-inner);
+  scroll-snap-align: start;
+}
+
+@media (min-width: 560px) {
+  .uebung {
+    flex-basis: calc((100% - 12px) / 2);
+  }
+}
+
+@media (min-width: 900px) {
+  .uebung {
+    flex-basis: calc((100% - 24px) / 3);
+  }
+}
+
+.uebung-medium {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 14px;
+  background:
+    radial-gradient(120% 90% at 30% 20%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 70%),
+    linear-gradient(160deg, var(--accent-soft), var(--need-track));
+}
+
+.uebung-medium video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Neutraler Platzhalter, solange (oder falls) kein Bild da ist */
+.uebung-platzhalter {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: color-mix(in srgb, var(--accent) 55%, transparent);
+}
+
+.uebung-platzhalter-icon {
+  width: 44%;
+  height: 44%;
+  stroke-width: 1.2;
+}
+
+.uebung-ohne-video video {
+  display: none;
+}
+
+.uebung-mit-bild:not(.uebung-ohne-video) .uebung-platzhalter {
+  display: none;
+}
+
+.uebung-name {
+  margin: 12px 4px 2px;
+  font-size: 1rem;
+}
+
+.uebung-hinweis {
+  margin: 0 4px;
+  font-size: 0.9rem;
+}
+
+.uebung-dosis {
+  margin: 6px 4px 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+/* --- Bewegung reduzieren: sofort voll, kein Übergang ------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .need-fuellung {
+    transition: none;
+    clip-path: inset(0 calc(100% - var(--wert) * 10%) 0 0 round 999px);
+  }
+
+  .need-mehr summary::before {
+    transition: none;
+  }
+}
+
+/* --- Druck ----------------------------------------------------------------------- */
+@media print {
+  .uebung-steuerung,
+  .need-mehr summary {
+    display: none !important;
+  }
+
+  .result .need-liste,
+  .need-fazit-box,
+  .need-fakten,
+  .uebung {
+    background: #fff !important;
+    border: 1px solid #999 !important;
+  }
+
+  .need {
+    break-inside: avoid;
+  }
+
+  .need-roehre {
+    border: 1px solid #000;
+    box-shadow: none;
+    background:
+      linear-gradient(to left, #999 1px, transparent 1px) 0 0 / 10% 100%,
+      #fff;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .need-fuellung {
+    transition: none !important;
+    clip-path: inset(0 calc(100% - var(--wert) * 10%) 0 0 round 999px);
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .need-stufe {
+    border: 1px solid currentColor;
+  }
+
+  /* Übungen untereinander statt als Reihe */
+  .uebung-reihe {
+    overflow: visible;
+  }
+
+  .result .uebung-liste {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .uebung {
+    break-inside: avoid;
+  }
+
+  .uebung-medium {
+    max-height: 120px;
+  }
+}
+
+/* Animierte Übungsfiguren (Strichzeichnungen, Seitenansicht).
+   SVGs: personal-training/startklar-check/figuren.js
+   Steuerung: Bewegung läuft nur, wenn ein Vorfahre .ist-sichtbar hat
+   und keiner .ist-angehalten. Bei reduzierter Bewegung: feste Endpose. */
+
+/* Weißes Feld wie bei den Everkinetic-Zeichnungen, auch im Dunkelmodus */
+.uebung-medium:has(.uebung-figur) {
+  background: #fff;
+}
+
+.uebung-figur {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: #1c1917;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Rumpf etwas kräftiger, Kopf als gesichtsloser Kreis */
+.uebung-figur .t {
+  stroke-width: 4.5;
+}
+
+.uebung-figur .h {
+  fill: #fff;
+  stroke-width: 3;
+}
+
+/* Möbel und Geräte: dünner, grau */
+.uebung-figur .g {
+  stroke: #a8a29e;
+  stroke-width: 2;
+}
+
+.uebung-figur .g2 {
+  stroke: #78716c;
+  stroke-width: 2.5;
+}
+
+/* Boden */
+.uebung-figur .b {
+  stroke: #d6d3d1;
+  stroke-width: 1.5;
+}
+
+/* Bewegte Gruppen: Drehpunkt in viewBox-Koordinaten (pro Figur unten).
+   Startpose = --x0/--y0/--w0/--s0, Endpose = --x/--y/--w/--s,
+   Zwischenpose (optional) = --x1/--y1/--w1/--s1. */
+.uebung-figur .a {
+  transform-box: view-box;
+  transform: translate(var(--x0, 0px), var(--y0, 0px)) rotate(var(--w0, 0deg)) scaleX(var(--s0, 1));
+  animation: figur 1.5s infinite alternate both;
+  animation-play-state: paused;
+}
+
+.figur-stuhl-aufstehen .a {
+  animation-duration: 1.7s;
+}
+
+.figur-schulterkreisen .a {
+  animation: figur-kreis 3s linear infinite both;
+  animation-play-state: paused;
+}
+
+/* Spur der Ellbogen nur als Hilfe im Standbild */
+.uebung-figur .spur {
+  display: none;
+  stroke-dasharray: 2 3;
+  stroke-width: 1.5;
+}
+
+.ist-sichtbar .uebung-figur .a {
+  animation-play-state: running;
+}
+
+.ist-angehalten .uebung-figur .a {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .uebung-figur .a {
+    animation: none;
+    transform: translate(var(--x, 0px), var(--y, 0px)) rotate(var(--w, 0deg)) scaleX(var(--s, 1));
+  }
+
+  .uebung-figur .spur {
+    display: inline;
+  }
+}
+
+/* Drehpunkte und Posen je Figur (generiert) */
+.figur-stuhl-aufstehen .a1{transform-origin:72px 104px;--w1:0deg;--w:-10deg}
+.figur-stuhl-aufstehen .a2{transform-origin:75.6px 83.3px;--w1:0deg;--w:100deg}
+.figur-stuhl-aufstehen .a3{transform-origin:53.6px 83.3px;--w1:42deg;--w:-82deg}
+.figur-wand-liegestuetz .a1{transform-origin:62px 103px;--w:7.3deg}
+.figur-wand-liegestuetz .a2{transform-origin:94.8px 40px;--w1:15.2deg;--w:17.5deg}
+.figur-wand-liegestuetz .a3{transform-origin:109px 45px;--w1:-46.5deg;--w:-71.4deg}
+.figur-wadenheben .a1{transform-origin:73px 106px;--w:32deg}
+.figur-wadenheben .a2{--x:2.7px;--y:-3.3px}
+.figur-wadenheben .a3{transform-origin:66px 32px;--w1:2.9deg;--w:4.8deg}
+.figur-wadenheben .a4{transform-origin:70.9px 46.2px;--w1:3.3deg;--w:8.6deg}
+.figur-schulterblaetter .a1{transform-origin:58px 83px;--w:-7deg}
+.figur-schulterblaetter .a2{transform-origin:58px 55px;--s:-0.86}
+.figur-schulterblaetter .a3{--x:-26px}
+.figur-brustpresse .a1{transform-origin:74px 14px;--w:-21.1deg}
+.figur-brustpresse .a2{transform-origin:47.6px 55.1px;--w1:-18.1deg;--w:-54.4deg}
+.figur-brustpresse .a3{transform-origin:50.9px 69.7px;--w1:40.8deg;--w:110.1deg}
+.figur-tuerrahmen-dehnung .a1{transform-origin:75px 103px;--w:12deg}
+.figur-tuerrahmen-dehnung .a2{transform-origin:66.5px 33.2px;--w0:-15.7deg;--s0:0.369;--w:-1.5deg;--s:1.839;--w1:-5.9deg;--s1:1.104}
+.figur-schulterkreisen .a1{transform-origin:82px 37px}
+
+@media print {
+
+.wheel-app,
+  .result-actions,
+  .slot-picker,
+  .result .cta,
+  .result .hint {
+    display: none !important;
+  }
+
+.result,
+  .stat,
+  .session {
+    background: #fff !important;
+    color: #000 !important;
+    box-shadow: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+  .result {
+    margin: 0;
+    border: 0;
+    padding: 0;
+  }
+  .session,
+  .stat {
+    break-inside: avoid;
+    border: 1px solid #999;
+  }
+}
+
+@keyframes seg-flash {
+  0% {
+    background: var(--ring-hover);
+  }
+  45% {
+    background: var(--signal);
+  }
+  100% {
+    background: var(--accent-soft);
+  }
+}
+
+/* Ohne eigene Zwischenpose (--x1 …) liegt die Mitte genau zwischen Start und Ende.
+   ease-in bis zur Mitte, ease-out danach: zusammen weich wie ease-in-out. */
+@keyframes figur {
+  0% {
+    transform: translate(var(--x0, 0px), var(--y0, 0px)) rotate(var(--w0, 0deg)) scaleX(var(--s0, 1));
+    animation-timing-function: ease-in;
+  }
+  50% {
+    transform: translate(var(--x1, calc((var(--x0, 0px) + var(--x, 0px)) / 2)), var(--y1, calc((var(--y0, 0px) + var(--y, 0px)) / 2))) rotate(var(--w1, calc((var(--w0, 0deg) + var(--w, 0deg)) / 2))) scaleX(var(--s1, calc((var(--s0, 1) + var(--s, 1)) / 2)));
+    animation-timing-function: ease-out;
+  }
+  100% {
+    transform: translate(var(--x, 0px), var(--y, 0px)) rotate(var(--w, 0deg)) scaleX(var(--s, 1));
+  }
+}
+
+@keyframes figur-kreis {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-360deg);
+  }
+}

@@ -1,0 +1,754 @@
+/* Informatik: wird nur auf /informatik/ (und der Projektvorlage) geladen, direkt nach styles.css.
+   Aus styles.css ausgelagert (AP12): Bereichsraster, Filter, Projektkacheln und weitere Stile, die nur dort vorkommen. */
+
+
+.tile {
+  hyphens: manual;
+}
+
+.project a,
+.embed {
+  background: var(--glass);
+  -webkit-backdrop-filter: var(--blur);
+  backdrop-filter: var(--blur);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}
+
+.profiles h2 {
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.profiles ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 12px;
+}
+
+.tile {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 22px;
+  background: #0b0b0f;
+  color: #fff;
+  text-decoration: none;
+  isolation: isolate;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.12);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tile:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow);
+}
+
+.tile-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.4s ease;
+}
+
+.tile:hover .tile-image {
+  transform: scale(1.06);
+}
+
+/* Dunkler Verlauf unten: sorgt für lesbaren weißen Text auf jedem Bild */
+.tile::after {
+  content: "";
+  position: absolute;
+  inset: 40% 0 0;
+  background: linear-gradient(to bottom, rgb(0 0 0 / 0), rgb(0 0 0 / 0.85) 70%);
+  z-index: 1;
+}
+
+.tile-body {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 2;
+  display: grid;
+  justify-items: start;
+  gap: 6px;
+  padding: 14px;
+}
+
+.tile-source {
+  padding: 3px 10px;
+  border: 1px solid rgb(255 255 255 / 0.3);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.16);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.tile-title {
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.25;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 0.5);
+}
+
+.tile-arrow {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgb(255 255 255 / 0.35);
+  background: rgb(255 255 255 / 0.2);
+  -webkit-backdrop-filter: blur(10px) saturate(180%);
+  backdrop-filter: blur(10px) saturate(180%);
+  color: #fff;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.4), 0 2px 8px rgb(0 0 0 / 0.25);
+  transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.tile-arrow svg {
+  width: 18px;
+  height: 18px;
+}
+
+.tile:hover .tile-arrow {
+  background: var(--signal);
+  color: var(--signal-ink);
+  transform: rotate(45deg);
+}
+
+.tile:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.projects {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 20px;
+}
+
+.project a {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 24px;
+  color: inherit;
+  text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.project a:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--glass-shadow), 0 30px 60px -30px rgb(15 23 42 / 0.45);
+}
+
+.project a:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.project img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  display: block;
+  background: var(--border);
+}
+
+.project-body {
+  padding: 16px 20px 20px;
+}
+
+.project h2,
+.project h3 {
+  margin: 0 0 6px;
+  font-size: 1.15rem;
+}
+
+.project p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.tags {
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tags li {
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.hero {
+  width: 100%;
+  height: auto;
+  max-height: 70vh;
+  object-fit: cover;
+  display: block;
+  border-radius: 28px;
+  background: var(--glass);
+  box-shadow: var(--glass-shadow);
+}
+
+.facts {
+  margin: 20px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 32px;
+}
+
+.facts dt {
+  color: var(--muted);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.facts dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+.gallery {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+  gap: 12px;
+}
+
+.gallery figure {
+  margin: 0;
+}
+
+.gallery a {
+  display: block;
+  overflow: hidden;
+  border-radius: 14px;
+  cursor: zoom-in;
+}
+
+.gallery img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  display: block;
+  background: var(--border);
+  transition: transform 0.2s ease;
+}
+
+.gallery a:hover img {
+  transform: scale(1.03);
+}
+
+.gallery figcaption {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.embed {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  display: block;
+  border-radius: 20px;
+  background: #000;
+}
+
+.embed {
+  display: grid;
+  place-content: center;
+  gap: 16px;
+  padding: 24px;
+  text-align: center;
+}
+
+.embed p {
+  max-width: 520px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.embed.loaded {
+  padding: 0;
+  overflow: hidden;
+}
+
+.embed iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.video-desc {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* Lightbox */
+.lightbox {
+  max-width: none;
+  max-height: none;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 16px;
+  border: 0;
+  background: transparent;
+  color: #fff;
+}
+
+.lightbox[open] {
+  display: grid;
+  place-items: center;
+  grid-template-rows: 1fr auto;
+}
+
+.lightbox::backdrop {
+  background: rgb(0 0 0 / 0.78);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  backdrop-filter: blur(20px) saturate(140%);
+}
+
+.lightbox img {
+  max-width: 100%;
+  max-height: calc(100dvh - 96px);
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.lightbox-caption {
+  margin: 8px 0 0;
+  color: #fff;
+  min-height: 1.5em;
+  text-align: center;
+}
+
+.lightbox button {
+  position: fixed;
+  width: 48px;
+  height: 48px;
+  border: 1px solid rgb(255 255 255 / 0.25);
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.15);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  color: #fff;
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.lightbox button:hover {
+  background: rgb(255 255 255 / 0.3);
+}
+
+.lightbox-close {
+  top: 16px;
+  right: 16px;
+}
+
+.lightbox-prev,
+.lightbox-next {
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.lightbox-prev {
+  left: 16px;
+}
+
+.lightbox-next {
+  right: 16px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project a,
+  .gallery img {
+    transition: none;
+  }
+  .project a:hover,
+  .gallery a:hover img {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tile,
+  .tile-image,
+  .tile-arrow {
+    transition: none;
+  }
+  .tile:hover,
+  .tile:hover .tile-image,
+  .tile:hover .tile-arrow {
+    transform: none;
+  }
+}
+
+.chips {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.chips li {
+  padding: 8px 16px;
+  border: 1px solid var(--glass-border);
+  border-radius: 999px;
+  background: var(--glass);
+  -webkit-backdrop-filter: var(--blur);
+  backdrop-filter: var(--blur);
+  font-weight: 600;
+}
+
+/* GitHub-Projekte */
+.repos {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  gap: 16px;
+}
+
+.repo-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 1rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.repo-name svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  color: var(--muted);
+}
+
+.repo-desc {
+  flex: 1;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.repo-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.repo-link {
+  color: var(--accent);
+}
+
+.repo:hover .repo-link {
+  text-decoration: underline;
+}
+
+/* Informatik: technisches Raster, klare Kanten, Monospace und Code-Akzente */
+[data-bereich="informatik"] body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 32px 32px;
+  -webkit-mask-image: radial-gradient(ellipse 90% 70% at 50% 0%, #000 35%, transparent 80%);
+  mask-image: radial-gradient(ellipse 90% 70% at 50% 0%, #000 35%, transparent 80%);
+}
+
+[data-bereich="informatik"] :is(.repo, .tile, .project a, .feature, .cta, .sources, .button, .segmented, .segmented a, .chips li, .prose, .facts, .embed) {
+  border-radius: 6px;
+}
+
+[data-bereich="informatik"] :is(.eyebrow, .chips li, .repo-name, .repo-meta) {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+[data-bereich="informatik"] .eyebrow::before {
+  content: "> " / "";
+  color: var(--highlight);
+}
+
+[data-bereich="informatik"] .section > h2::before {
+  content: "// " / "";
+  color: var(--highlight);
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-weight: 600;
+}
+
+[data-bereich="informatik"] .hero-block h1::after {
+  content: "_" / "";
+  margin-left: 0.05em;
+  color: var(--highlight);
+}
+
+[data-bereich="informatik"] .chips li {
+  border-color: color-mix(in srgb, var(--accent) 35%, var(--glass-border));
+}
+
+[data-bereich="informatik"] .repo {
+  position: relative;
+  overflow: hidden;
+}
+
+[data-bereich="informatik"] .repo::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  background: linear-gradient(90deg, var(--signal), var(--highlight));
+  opacity: 0.45;
+  transition: opacity 0.2s ease;
+}
+
+[data-bereich="informatik"] .repo:hover::before,
+[data-bereich="informatik"] .repo:focus-visible::before {
+  opacity: 1;
+}
+
+[data-bereich="informatik"] .repo:hover {
+  box-shadow:
+    var(--glass-shadow),
+    0 0 0 1px color-mix(in srgb, var(--accent) 45%, transparent),
+    0 14px 36px -14px color-mix(in srgb, var(--signal) 55%, transparent);
+}
+
+[data-bereich="informatik"] ::selection {
+  background: var(--highlight);
+  color: var(--card);
+}
+
+/* Informatik: Schwerpunkte als Filter für die Projekte (projektfilter.js) */
+.filter-hinweis {
+  margin: -8px 0 16px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.chips li.ist-filter {
+  padding: 0;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.chip-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 6px 12px 6px 16px;
+  border: 0;
+  border-radius: inherit;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.chips li.ist-filter:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.chips li:has(> .chip-filter[aria-pressed="true"]) {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-text);
+}
+
+/* Gewählt nicht nur an der Farbe erkennbar: Haken davor */
+.chip-filter[aria-pressed="true"]::before {
+  content: "✓" / "";
+  font-weight: 800;
+}
+
+.chip-count {
+  min-width: 1.6em;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.8em;
+  text-align: center;
+}
+
+.chip-filter[aria-pressed="true"] .chip-count {
+  background: color-mix(in srgb, var(--accent-text) 18%, transparent);
+  color: inherit;
+}
+
+/* Themen ohne öffentliches Projekt: nur Anzeige */
+.chips.filter-aktiv li:not(.ist-filter) {
+  border-style: dashed;
+  color: var(--muted);
+}
+
+.filter-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  min-height: 2.5rem;
+  margin-top: 14px;
+  font-size: 0.9rem;
+}
+
+.filter-status p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.filter-aktionen {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+}
+
+.filter-reset {
+  min-height: 36px;
+  padding: 6px 14px;
+  border: 1px solid var(--control-border);
+  border-radius: 999px;
+  background: var(--glass-button);
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+[data-bereich="informatik"] .filter-reset {
+  border-radius: 6px;
+}
+
+.filter-reset:hover {
+  background: var(--glass-strong);
+}
+
+.repos > li.ploppt {
+  animation: projekt-rein 0.4s cubic-bezier(0.2, 0.9, 0.3, 1.25) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chips li.ist-filter,
+  .repos > li.ploppt {
+    transition: none;
+    animation: none;
+  }
+}
+
+@supports (grid-template-rows: subgrid) {
+
+  /* GitHub-Projekte: Name, Beschreibung und Fußzeile */
+  .repos > li {
+    display: grid;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+  }
+
+  .repos > li > .repo {
+    grid-row: 1 / -1;
+    display: grid;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+    height: auto;
+  }
+
+  .repo > .repo-name {
+    margin-bottom: 8px;
+  }
+
+  .repo > .repo-desc {
+    margin-bottom: 12px;
+  }
+
+  .repo > .repo-meta {
+    align-self: end;
+  }
+}
+
+.project a:hover,
+.tile:hover {
+  transform: none;
+}
+
+.project a,
+.tile {
+  will-change: transform;
+}
+
+.repos > li:hover > .repo,
+.projects > li:hover > a,
+.profiles li:hover > .tile {
+  transform: translateY(-3px);
+}
+
+.chips li.ist-filter:hover {
+  transform: none;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .repos > li:hover > .repo,
+  .projects > li:hover > a,
+  .profiles li:hover > .tile {
+    transform: none;
+  }
+}
+/* Handy: Filter-Schalter mindestens 44 px hoch (Tippziel) */
+@media (max-width: 719px) {
+  .chip-filter {
+    min-height: 44px;
+  }
+}
