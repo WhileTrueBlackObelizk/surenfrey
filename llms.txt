@@ -1,0 +1,42 @@
+# Suren Frey
+
+> Personal Trainer im Landkreis Ludwigsburg (Baden-Württemberg) und online in ganz Deutschland: Online-Coaching für Training und Ernährung sowie Personal Training vor Ort, vor allem für Unternehmerinnen, Unternehmer und Menschen in Führung. Außerdem Anwendungsentwickler.
+
+## Personal Training
+- [Personal Training: Übersicht](https://www.surenfrey.de/personal-training/): kurzes Training und Ernährung, die zu langen Arbeitstagen passen; online oder vor Ort im Landkreis Ludwigsburg.
+- [Online-Coaching](https://www.surenfrey.de/personal-training/online-coaching/): Training und Ernährung, ab 69 € im Monat, monatlich kündbar.
+- [Personal Training vor Ort](https://www.surenfrey.de/personal-training/vor-ort/): Ludwigsburg, Bietigheim-Bissingen, Besigheim, Sachsenheim, Freudental; Einzelstunde 85 €.
+- [Firmen](https://www.surenfrey.de/personal-training/firmen/): Workshop „Fit am Schreibtisch“, Bewegte Pause im Team, Coaching für Mitarbeitende.
+- [Vereine](https://www.surenfrey.de/personal-training/vereine/): Athletiktraining für Mannschaften, Preise pro Mannschaft.
+- [Fragen und Antworten](https://www.surenfrey.de/personal-training/fragen/)
+- [Startklar-Check](https://www.surenfrey.de/personal-training/startklar-check/): kostenloser Selbsttest im Browser, ohne Anmeldung und ohne E-Mail.
+- [Alle Ratgeber (Übersicht)](https://www.surenfrey.de/personal-training/ratgeber/)
+- [Ratgeber: Training ab 40: Warum Krafttraining jetzt zählt](https://www.surenfrey.de/personal-training/ratgeber/training-ab-40/)
+- [Ratgeber: Eiweiß im Alltag: Wie viel brauchst du wirklich?](https://www.surenfrey.de/personal-training/ratgeber/eiweiss-im-alltag/)
+- [Ratgeber: Gewohnheiten aufbauen: 66 statt 21 Tage](https://www.surenfrey.de/personal-training/ratgeber/gewohnheiten-aufbauen/)
+- [Ratgeber: Schlaf und Training: Warum 7 Stunden zählen](https://www.surenfrey.de/personal-training/ratgeber/schlaf-und-training/)
+- [Ratgeber: Rückenschmerzen: Warum Bewegung meist besser ist als Schonung](https://www.surenfrey.de/personal-training/ratgeber/rueckenschmerzen-bewegung/)
+- [Ratgeber: Training auf Reisen: 20 Minuten im Hotelzimmer](https://www.surenfrey.de/personal-training/ratgeber/training-auf-reisen/)
+- [Ratgeber: Essen mit Plan: 60 Minuten Vorbereitung für die Woche](https://www.surenfrey.de/personal-training/ratgeber/essen-mit-plan/)
+- [Ratgeber: 4 Fitness-Mythen, die dich Zeit kosten](https://www.surenfrey.de/personal-training/ratgeber/fitness-mythen/)
+- [Ratgeber: Schritte pro Tag: Müssen es 10.000 sein?](https://www.surenfrey.de/personal-training/ratgeber/schritte-pro-tag/)
+- [Ratgeber: Bewegungs-Snacks: 3 × 1 Minute, die zählen](https://www.surenfrey.de/personal-training/ratgeber/bewegungs-snacks/)
+- [Ratgeber: Abnehmen ohne Crash-Diät: ruhiges Tempo statt Hungern](https://www.surenfrey.de/personal-training/ratgeber/abnehmen-ohne-crash/)
+- [Ratgeber: Training in Stressphasen: Ein Drittel reicht zum Halten](https://www.surenfrey.de/personal-training/ratgeber/stressphase-training/)
+- [Ratgeber: Wie oft trainieren? Muskeln wachsen danach](https://www.surenfrey.de/personal-training/ratgeber/wie-oft-trainieren/)
+- [Ratgeber: Kraft oder Ausdauer? Was die WHO pro Woche empfiehlt](https://www.surenfrey.de/personal-training/ratgeber/kraft-oder-ausdauer/)
+- [Ratgeber: Fortschritt messen: Mehr als die Waage](https://www.surenfrey.de/personal-training/ratgeber/fortschritt-messen/)
+- [Ratgeber: Bewegung im Büroalltag](https://www.surenfrey.de/personal-training/ratgeber/bewegung-im-buero/)
+- [Ratgeber: Eisbaden in Tonne oder Zuber](https://www.surenfrey.de/personal-training/ratgeber/eisbaden/): Sicherheitshinweise, wer verzichten sollte; keine Gesundheitsversprechen.
+- [Ratgeber: Krafttraining mit wenig Zeit](https://www.surenfrey.de/personal-training/ratgeber/krafttraining-wenig-zeit/)
+- [Ratgeber: So startet das Coaching (Startanalyse)](https://www.surenfrey.de/personal-training/ratgeber/startanalyse/): Alltag, Gewohnheiten und Geschichte als Ausgangspunkt; ärztlicher Check nur als Empfehlung.
+
+## Kontakt
+- Kostenloses Erstgespräch: 30 Minuten per Video, kostenlos und unverbindlich, Buchung über Google Kalender (Link auf https://www.surenfrey.de/personal-training/).
+- E-Mail: info@surenfrey.de · Telefon: +49 176 41734117
+- Anschrift und Anbieterkennzeichnung: [Impressum](https://www.surenfrey.de/impressum/)
+- Bewertungen: 4,8 von 5 auf Google · 15 Bewertungen (Stand November 2026)
+
+## Informatik
+- [Anwendungsentwicklung und Projekte](https://www.surenfrey.de/informatik/)
+- [GitHub](https://github.com/WhileTrueBlackObelizk)
